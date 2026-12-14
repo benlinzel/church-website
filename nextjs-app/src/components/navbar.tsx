@@ -36,7 +36,9 @@ const Dropdown = ({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const { pathname } = useRouter();
-  const inSection = links.some((link) => link.href === pathname);
+  // Home sits in the About menu but isn't part of it, so the homepage
+  // doesn't light up About
+  const inSection = links.some((link) => link.href !== "/" && link.href === pathname);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -146,6 +148,8 @@ const Navbar = ({ logo }: { logo?: { asset?: { _ref?: string } } }) => {
           label="About"
           align="left"
           links={[
+            // the logo also goes home, but not everyone knows that
+            { label: "Home", href: "/" },
             { label: "About Us", href: "/about-us" },
             { label: "What We Believe", href: "/what-we-believe" },
             { label: "Our Team", href: "/our-team" },
