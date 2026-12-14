@@ -14,8 +14,6 @@ module.exports = {
         // Site fonts (variables set in utils/fonts.ts)
         sans: ['var(--font-body)', ...defaultTheme.fontFamily.sans],
         display: ['var(--font-display)', ...defaultTheme.fontFamily.sans],
-        // Evening in Bethlehem serif (components/eib/fonts.ts)
-        eibSerif: ['var(--font-eib-serif)', ...defaultTheme.fontFamily.serif],
       },
       // a glow that ripples out from an element's border, in the colour set
       // by --pulse (the Sunday prompt's "starting soon" and "live" states)

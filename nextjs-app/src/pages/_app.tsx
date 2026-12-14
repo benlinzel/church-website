@@ -22,7 +22,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => (
           siteName: AppConfig.site_name,
           title: AppConfig.title,
           description: AppConfig.description,
-          // 1200x630 link-preview card for every page; /eib has its own
+          // 1200x630 link-preview card for every page
           images: [
             {
               url: `${process.env.NEXT_PUBLIC_SITE_URL}/assets/images/share.jpg`,

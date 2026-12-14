@@ -121,7 +121,7 @@ The church doesn't want the site in search results or used by AI tools, so it's 
 
 ## Deployment
 
-- **Site:** Next.js static export (`next build --webpack` → `nextjs-app/out/`) deployed to Cloudflare Pages. The site builds with webpack rather than Next 16's default Turbopack because Turbopack bundles all CSS into one file for the pages router, which makes every page preload every font (including the Evening in Bethlehem fonts on pages that never use them).
+- **Site:** Next.js static export (`next build --webpack` → `nextjs-app/out/`) deployed to Cloudflare Pages. The site builds with webpack rather than Next 16's default Turbopack because Turbopack bundles all CSS into one file for the pages router, which makes every page preload every font. That mattered while the Evening in Bethlehem pages had their own fonts; they're gone now (restore them from git history, before the commit that removed them, if the event comes back), so Turbopack could be tried again.
 - **Studio:** `pnpm deploy:studio` pushes the Studio bundle to Sanity's hosted environment.
 
 ### Cloudflare Pages build settings

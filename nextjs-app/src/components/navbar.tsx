@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
-import { SITE_FONTS } from "@/utils/fonts";
 import { imageDimensions, urlFor } from "@/utils/sanity.client";
 
 // The library lives on a library. subdomain of whichever host serves the site.
@@ -135,7 +134,7 @@ const Navbar = ({ logo }: { logo?: { asset?: { _ref?: string } } }) => {
   const size = imageDimensions(logo);
 
   return (
-    <nav className={`${SITE_FONTS} relative z-20 mx-auto flex h-16 w-full max-w-[1200px] flex-row items-center justify-between p-4 sm:h-28`}>
+    <nav className="relative z-20 mx-auto flex h-16 w-full max-w-[1200px] flex-row items-center justify-between p-4 sm:h-28">
       {logo && (
         <Link href="/">
           <Image

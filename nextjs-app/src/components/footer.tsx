@@ -1,5 +1,4 @@
 import { AppConfig } from '@/utils/AppConfig';
-import { SITE_FONTS } from '@/utils/fonts';
 
 const formatPhoneNumber = (phoneNumberString: string) => {
   const cleaned = `${phoneNumberString}`.replace(/\D/g, '');
@@ -19,7 +18,7 @@ const FooterLabel = ({ children }: { children: string }) => (
 // contact and office hours sit side by side.
 const Footer = (props: any) => {
   return (
-    <footer className={`${SITE_FONTS} border-t border-white/10 bg-walnut text-sm text-white/80`}>
+    <footer className="border-t border-white/10 bg-walnut text-sm text-white/80">
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="flex flex-wrap gap-x-12 gap-y-5 py-7 sm:justify-between">
           <div>
