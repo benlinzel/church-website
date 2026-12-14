@@ -32,8 +32,11 @@ const PageLayout = ({
           },
         })}
       </Head>
-      <Navbar logo={siteSettings.logo} />
-      <main className="mx-auto w-full max-w-[900px] grow px-6 pb-20 pt-4 sm:px-8 md:pt-8">
+      {/* the same band colour as the footer, so the page's frame stands out */}
+      <header className="border-b border-white/10 bg-stone-950">
+        <Navbar logo={siteSettings.logo} />
+      </header>
+      <main className="mx-auto w-full max-w-[900px] grow px-6 pb-16 pt-8 sm:px-8 md:pb-20 md:pt-12">
         <h1 className="text-center font-display text-4xl font-bold text-white md:text-5xl">
           {title}
         </h1>
