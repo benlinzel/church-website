@@ -24,33 +24,31 @@ const Footer = (props: any) => {
         <div className="flex flex-wrap gap-x-12 gap-y-5 py-7 sm:justify-between">
           <div>
             <FooterLabel>Contact</FooterLabel>
-            {/* 44px rows, so the links are easy to tap apart */}
+            {/* 24px lines, the accessibility minimum for links stacked this
+                closely, without padding out the footer; office hours use the
+                same line height so the columns line up */}
             <a
               href={`tel:${props.siteSettings.footerContactPhone}`}
-              className="flex min-h-11 w-fit items-center hover:text-amber-500 hover:underline"
+              className="block w-fit leading-6 hover:text-amber-500 hover:underline"
             >
               {formatPhoneNumber(props.siteSettings.footerContactPhone)}
             </a>
             <a
               href={`mailto:${props.siteSettings.footerContactEmail}`}
-              className="flex min-h-11 w-fit items-center hover:text-amber-500 hover:underline"
+              className="block w-fit leading-6 hover:text-amber-500 hover:underline"
             >
               {props.siteSettings.footerContactEmail}
             </a>
           </div>
           <div>
             <FooterLabel>Office Hours</FooterLabel>
-            {/* one phrase over two lines, so kept together; the padding
-                lines the first up with the phone number beside it */}
-            <div className="pt-3">
-              <p>{props.siteSettings.officeHoursLine1}</p>
-              <p>{props.siteSettings.officeHoursLine2}</p>
-            </div>
+            <p className="leading-6">{props.siteSettings.officeHoursLine1}</p>
+            <p className="leading-6">{props.siteSettings.officeHoursLine2}</p>
           </div>
           <div>
             <FooterLabel>Newsletter</FooterLabel>
             <p className="opacity-80">News and events, by email.</p>
-            <a href={props.siteSettings.newsletterSignupFormLink} className={`mt-3 ${PILL}`}>
+            <a href={props.siteSettings.newsletterSignupFormLink} className={`mt-2 ${PILL}`}>
               Sign up <span aria-hidden>→</span>
             </a>
           </div>

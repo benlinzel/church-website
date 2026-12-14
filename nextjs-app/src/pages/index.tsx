@@ -139,20 +139,6 @@ const Index = (props: any) => {
             <h1 className="max-w-4xl text-balance font-display text-4xl font-bold text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_24px_rgb(0_0_0/0.7)] sm:text-5xl md:text-6xl">
               {siteSettings.heading ?? `Welcome to ${AppConfig.title}`}
             </h1>
-            {/* when and where, above the fold on phones (the service band
-                below the hero has the full address) */}
-            {siteSettings.serviceTime && (
-              <p className="mt-4 text-lg text-white/90 [text-shadow:0_1px_3px_rgb(0_0_0/0.8)] md:text-xl">
-                {siteSettings.serviceTime}
-                <span aria-hidden> · </span>
-                <a
-                  href={siteSettings.addressLink}
-                  className="whitespace-nowrap underline decoration-white/40 underline-offset-4 hover:text-amber-400 hover:decoration-amber-400"
-                >
-                  218 Glover Road
-                </a>
-              </p>
-            )}
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:mt-10">
               <MediaLink href={siteSettings.youtubeLink} icon={<PlayIcon />} label="Watch" primary />
               <MediaLink href={siteSettings.podcastLink} icon={<HeadphonesIcon />} label="Listen" />
