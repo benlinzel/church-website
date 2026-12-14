@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { PILL } from "@/utils/styles";
+
 // Shows a piece of text (an email address, say) with a button below that
 // copies it. If the browser refuses clipboard access, the text is selected
 // instead so it can be copied by hand.
@@ -47,7 +49,7 @@ const CopyText = ({
       <button
         type="button"
         onClick={copy}
-        className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
+        className={PILL}
       >
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="h-4 w-4">
           {copied ? (

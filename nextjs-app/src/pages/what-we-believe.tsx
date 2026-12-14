@@ -16,7 +16,7 @@ const WhatWeBelieve = (props: any) => {
           .map((faithArticle: any) => {
             return (
               <section key={faithArticle._id} className="py-8">
-                <h3 className="font-display text-2xl font-medium text-amber-500">
+                <h3 className="font-display text-2xl font-medium text-white">
                   {faithArticle.title}
                 </h3>
                 <PortableText value={faithArticle.body} components={myPortableTextComponents} />

@@ -87,7 +87,7 @@ const MediaLink = ({
 }) => (
   <a
     href={href}
-    className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-lg font-semibold shadow-xl transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 motion-reduce:transition-none md:px-7 md:text-xl ${
+    className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-lg font-semibold shadow-xl transition hover:-translate-y-0.5 motion-reduce:transition-none md:px-7 md:text-xl ${
       primary
         ? "bg-amber-500 text-stone-950 hover:bg-amber-400"
         : "bg-white/10 text-white ring-1 ring-inset ring-white/35 backdrop-blur-md hover:bg-white/15 hover:ring-amber-400"
@@ -128,7 +128,7 @@ const Index = (props: any) => {
             lighter in between so the spotlit pulpit shows */}
         <div className="flex min-h-[75svh] flex-col bg-gradient-to-b from-black/60 via-black/20 via-35% to-black/90 sm:min-h-[560px] md:min-h-[680px] xl:min-h-[800px]">
           {/* the top padding keeps the heading clear of the header above */}
-          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 pt-16 text-center sm:pt-28 md:pb-20">
+          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 pt-16 text-center sm:pt-20 md:pb-20">
             <SundayCta
               serviceTime={siteSettings.serviceTime}
               addressLink={siteSettings.addressLink}
@@ -161,7 +161,8 @@ const Index = (props: any) => {
           </div>
           <a
             href={siteSettings.addressLink}
-            className="group text-stone-700 hover:text-stone-900 md:text-lg"
+            // the site's amber focus ring is too faint on the cream band
+            className="group text-stone-700 hover:text-stone-900 focus-visible:outline-amber-700 md:text-lg"
           >
             <span className="decoration-amber-600 underline-offset-4 group-hover:underline">
               218 Glover Road, Stoney Creek, ON{" "}

@@ -3,7 +3,8 @@ import Image from "next/image";
 
 import PageLayout from "@/components/PageLayout";
 import { myPortableTextComponents } from "@/utils/SanityConfig";
-import client, { fetchSiteSettings, urlFor } from "@/utils/sanity.client";
+import client, { fetchSiteSettings } from "@/utils/sanity.client";
+import { urlFor } from "@/utils/sanity.image";
 
 const initials = (name: string) =>
   name
@@ -19,7 +20,7 @@ const showBios = process.env.NEXT_PUBLIC_SHOW_TEAM_BIOS === "true";
 // phones a smaller photo sits next to the name, with the bio underneath.
 const OurTeam = (props: any) => {
   return (
-    <PageLayout siteSettings={props.siteSettings} title="Our Team">
+    <PageLayout siteSettings={props.siteSettings} title="Our Team" wide>
       <div className="divide-y divide-white/10">
         {props.teamMembers
           .filter((teamMember: any) => teamMember.name && teamMember.title)
