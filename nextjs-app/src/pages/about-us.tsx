@@ -19,6 +19,13 @@ const AboutUs = (props: any) => {
                   <a href={statement.link} className="text-amber-500 hover:underline">
                     {statement.order}. {statement.title}
                   </a>
+                  {/* no space before it, so the year never wraps onto a
+                      line of its own */}
+                  {statement.year && (
+                    <span className="ml-2 whitespace-nowrap font-sans text-sm font-normal tracking-wide text-white/50">
+                      {statement.year}
+                    </span>
+                  )}
                 </h2>
                 <PortableText value={statement.body} components={myPortableTextComponents} />
               </section>

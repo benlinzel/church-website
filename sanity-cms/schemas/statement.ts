@@ -16,6 +16,13 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'number',
+      description: 'The year the statement was published. Shown after the title, so leave it out of the title.',
+      validation: (rule) => rule.integer().min(1).max(9999),
+    }),
+    defineField({
       name: 'link',
       title: 'Link',
       type: 'url',
@@ -30,6 +37,10 @@ export default defineType({
   ],
   orderings: [orderByOrder],
   preview: {
-    select: {title: 'title', subtitle: 'link'},
+    select: {title: 'title', year: 'year', link: 'link'},
+    prepare: ({title, year, link}) => ({
+      title: year ? `${title} (${year})` : title,
+      subtitle: link,
+    }),
   },
 })
