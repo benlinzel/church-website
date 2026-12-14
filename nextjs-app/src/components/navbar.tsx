@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
-import { imageDimensions, urlFor } from "@/utils/sanity.client";
+import { imageDimensions, urlFor } from "@/utils/sanity.image";
 
 // The library lives on a library. subdomain of whichever host serves the site.
 const libraryUrlForHost = () => {
@@ -76,7 +76,7 @@ const Dropdown = ({
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((isOpen) => !isOpen)}
-        className={`inline-flex items-center gap-1.5 rounded px-3 py-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] transition-colors hover:text-amber-500 sm:px-4 ${
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded px-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] transition-colors hover:text-amber-500 sm:px-4 ${
           open || inSection ? "text-amber-500" : "text-white"
         }`}
       >
@@ -107,7 +107,7 @@ const Dropdown = ({
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={current ? "page" : undefined}
-                  className={`flex items-center justify-between gap-4 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-white/5 hover:text-amber-500 ${
+                  className={`flex min-h-11 items-center justify-between gap-4 whitespace-nowrap rounded-lg px-3 transition-colors hover:bg-white/5 hover:text-amber-500 ${
                     current ? "bg-white/5 text-amber-500" : link.external ? "text-white/70" : "text-white"
                   }`}
                 >
@@ -127,20 +127,20 @@ const Dropdown = ({
   );
 };
 
-const LOGO_WIDTH = 112; // its widest, on desktop
+const LOGO_WIDTH = 80; // its widest, on desktop
 
 const Navbar = ({ logo }: { logo?: { asset?: { _ref?: string } } }) => {
   const libraryUrl = useSyncExternalStore(subscribeNever, libraryUrlForHost, () => "#");
   const size = imageDimensions(logo);
 
   return (
-    <nav className="relative z-20 mx-auto flex h-16 w-full max-w-[1200px] flex-row items-center justify-between p-4 sm:h-28">
+    <nav className="relative z-20 mx-auto flex h-16 w-full max-w-[1200px] flex-row items-center justify-between p-4 sm:h-20">
       {logo && (
         <Link href="/">
           <Image
             src={urlFor(logo).url()}
             alt="Home"
-            className="w-16 sm:w-28"
+            className="w-16 sm:w-20"
             width={LOGO_WIDTH}
             height={size ? Math.round((LOGO_WIDTH * size.height) / size.width) : LOGO_WIDTH}
             priority
@@ -191,7 +191,7 @@ export const SiteHeader = ({
   const glass = !overHero || scrolled;
 
   return (
-    <header className={`sticky top-0 z-30 ${overHero ? "-mb-16 sm:-mb-28" : ""}`}>
+    <header className={`sticky top-0 z-30 ${overHero ? "-mb-16 sm:-mb-20" : ""}`}>
       {/* The glass is a layer behind the nav rather than the header's own
           background: a blurred element would stop the dropdowns' blur from
           seeing the page under them. The divider is a shadow, not a border,

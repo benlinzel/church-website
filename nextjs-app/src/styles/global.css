@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* one clear focus ring for keyboard users on every link and button; the
+     browser's default is hard to see on the dark and walnut backgrounds */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-amber-400;
+  }
+}

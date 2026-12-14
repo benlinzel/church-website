@@ -8,14 +8,18 @@ import { SiteHeader } from "@/components/navbar";
 import { AppConfig, NO_INDEX } from "@/utils/AppConfig";
 
 // Shared frame for the inner pages: navbar, page title, a centred content
-// column and the footer, so every page gets the same spacing and type.
+// column and the footer, so every page gets the same spacing and type. The
+// column is narrow enough that body text runs about 75 characters a line,
+// comfortable for long reading; `wide` is for side-by-side layouts (Our Team).
 const PageLayout = ({
   siteSettings,
   title,
+  wide = false,
   children,
 }: {
   siteSettings: any;
   title: string;
+  wide?: boolean;
   children: ReactNode;
 }) => {
   const { pathname } = useRouter();
@@ -33,7 +37,11 @@ const PageLayout = ({
         })}
       </Head>
       <SiteHeader logo={siteSettings.logo} />
-      <main className="mx-auto w-full max-w-[900px] grow px-6 pb-16 pt-8 sm:px-8 md:pb-20 md:pt-12">
+      <main
+        className={`mx-auto w-full grow px-6 pb-16 pt-8 sm:px-8 md:pb-20 md:pt-12 ${
+          wide ? "max-w-[900px]" : "max-w-[40rem]"
+        }`}
+      >
         <h1 className="text-center font-display text-4xl font-bold text-white md:text-5xl">
           {title}
         </h1>

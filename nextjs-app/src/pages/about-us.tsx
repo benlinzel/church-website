@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { AppConfig } from "@/utils/AppConfig";
 import { myPortableTextComponents } from "@/utils/SanityConfig";
 import client, { fetchSiteSettings } from "@/utils/sanity.client";
+import { PILL } from "@/utils/styles";
 
 const AboutUs = (props: any) => {
   return (
@@ -15,7 +16,7 @@ const AboutUs = (props: any) => {
           .map((statement: any) => {
             return (
               <section key={statement._id} className="py-8">
-                <h2 className="font-display text-2xl font-medium text-amber-500">
+                <h2 className="font-display text-2xl font-medium text-white">
                   {statement.order}. {statement.title}
                   {/* no space before it, so the year never wraps onto a
                       line of its own */}
@@ -25,13 +26,13 @@ const AboutUs = (props: any) => {
                     </span>
                   )}
                 </h2>
-                <PortableText value={statement.body} components={myPortableTextComponents} />
-                {/* styled like the footer's newsletter sign-up */}
+                {/* the excerpts are italic in the Studio; set upright, as
+                    long italic passages are harder to read */}
+                <div className="[&_em]:not-italic">
+                  <PortableText value={statement.body} components={myPortableTextComponents} />
+                </div>
                 {statement.link && (
-                  <a
-                    href={statement.link}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
-                  >
+                  <a href={statement.link} className={`mt-4 ${PILL}`}>
                     Read the statement
                     <span className="sr-only">: {statement.title}</span>
                     <span aria-hidden>→</span>

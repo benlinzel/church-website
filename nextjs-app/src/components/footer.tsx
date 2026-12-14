@@ -1,4 +1,5 @@
 import { AppConfig } from '@/utils/AppConfig';
+import { PILL } from '@/utils/styles';
 
 const formatPhoneNumber = (phoneNumberString: string) => {
   const cleaned = `${phoneNumberString}`.replace(/\D/g, '');
@@ -23,35 +24,33 @@ const Footer = (props: any) => {
         <div className="flex flex-wrap gap-x-12 gap-y-5 py-7 sm:justify-between">
           <div>
             <FooterLabel>Contact</FooterLabel>
-            <p>
-              <a
-                href={`tel:${props.siteSettings.footerContactPhone}`}
-                className="hover:text-amber-500 hover:underline"
-              >
-                {formatPhoneNumber(props.siteSettings.footerContactPhone)}
-              </a>
-            </p>
-            <p>
-              <a
-                href={`mailto:${props.siteSettings.footerContactEmail}`}
-                className="hover:text-amber-500 hover:underline"
-              >
-                {props.siteSettings.footerContactEmail}
-              </a>
-            </p>
+            {/* 44px rows, so the links are easy to tap apart */}
+            <a
+              href={`tel:${props.siteSettings.footerContactPhone}`}
+              className="flex min-h-11 w-fit items-center hover:text-amber-500 hover:underline"
+            >
+              {formatPhoneNumber(props.siteSettings.footerContactPhone)}
+            </a>
+            <a
+              href={`mailto:${props.siteSettings.footerContactEmail}`}
+              className="flex min-h-11 w-fit items-center hover:text-amber-500 hover:underline"
+            >
+              {props.siteSettings.footerContactEmail}
+            </a>
           </div>
           <div>
             <FooterLabel>Office Hours</FooterLabel>
-            <p>{props.siteSettings.officeHoursLine1}</p>
-            <p>{props.siteSettings.officeHoursLine2}</p>
+            {/* one phrase over two lines, so kept together; the padding
+                lines the first up with the phone number beside it */}
+            <div className="pt-3">
+              <p>{props.siteSettings.officeHoursLine1}</p>
+              <p>{props.siteSettings.officeHoursLine2}</p>
+            </div>
           </div>
           <div>
             <FooterLabel>Newsletter</FooterLabel>
             <p className="opacity-80">News and events, by email.</p>
-            <a
-              href={props.siteSettings.newsletterSignupFormLink}
-              className="mt-2 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-semibold text-white ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
-            >
+            <a href={props.siteSettings.newsletterSignupFormLink} className={`mt-3 ${PILL}`}>
               Sign up <span aria-hidden>→</span>
             </a>
           </div>

@@ -103,7 +103,7 @@ const SundayCta = ({
   return (
     <a
       href={href}
-      className={`group mb-6 inline-flex items-center gap-2.5 rounded-full bg-black/45 px-4 py-2 text-sm border-[1.5px] text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 motion-reduce:animate-none motion-reduce:transition-none md:mb-8 md:text-base ${border}`}
+      className={`group mb-6 inline-flex items-center gap-2.5 rounded-full bg-black/45 px-4 py-2 text-sm border-[1.5px] text-white backdrop-blur-md transition-colors hover:bg-black/60 motion-reduce:animate-none motion-reduce:transition-none md:mb-8 md:text-base ${border}`}
     >
       <span>{lead}</span>
       <span className="whitespace-nowrap font-semibold text-amber-400 group-hover:underline">

@@ -13,9 +13,22 @@ const SmallGroups = (props: any) => {
                 <h2 className="pb-1 font-display text-2xl font-semibold text-white sm:text-3xl">
                   {smallGroup.title}
                 </h2>
-                {smallGroup.contact && <p>Contact: {smallGroup.contact}</p>}
-                {smallGroup.time && <p className="text-amber-500">Time: {smallGroup.time}</p>}
-                {smallGroup.location && <p>Location: {smallGroup.location}</p>}
+                {/* muted labels, so the details read first */}
+                {smallGroup.contact && (
+                  <p>
+                    <span className="text-white/60">Contact:</span> {smallGroup.contact}
+                  </p>
+                )}
+                {smallGroup.time && (
+                  <p>
+                    <span className="text-white/60">Time:</span> {smallGroup.time}
+                  </p>
+                )}
+                {smallGroup.location && (
+                  <p>
+                    <span className="text-white/60">Location:</span> {smallGroup.location}
+                  </p>
+                )}
                 {smallGroup.description && (
                   <p className="!mt-3 border-l-2 border-l-amber-500 pl-3 text-sm italic text-white/80">
                     {smallGroup.description}
