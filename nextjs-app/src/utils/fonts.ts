@@ -2,9 +2,7 @@ import { Cormorant_Garamond, Mulish } from "next/font/google";
 
 // Site-wide fonts. Tailwind's font-display (headings) and font-sans (text)
 // read --font-display and --font-body; SITE_FONTS points those at these
-// faces. The event pages point them at their own fonts instead (see
-// components/eib/fonts.ts), and the navbar and footer reapply SITE_FONTS so
-// the site's frame looks the same everywhere.
+// faces, and _app applies it to every page.
 const display = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],

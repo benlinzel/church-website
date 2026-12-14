@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects.
+
+# The Evening in Bethlehem page (Dec 2026) was taken down after the event;
+# printed flyers and shared links still point at it. 302 so browsers don't
+# remember it, in case the page comes back. Remove these lines if it does.
+/eib  /  302
+/eib/  /  302

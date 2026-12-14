@@ -2,8 +2,6 @@ import { PortableText } from "@portabletext/react";
 import Image from "next/image";
 import { type ReactNode, useSyncExternalStore } from "react";
 
-import HomeBanner from "@/components/eib/HomeBanner";
-import { isEibOver } from "@/components/eib/timing";
 import Footer from "@/components/footer";
 import { SiteHeader } from "@/components/navbar";
 import SundayCta from "@/components/SundayCta";
@@ -149,8 +147,6 @@ const Index = (props: any) => {
         </div>
       </section>
 
-      <HomeBanner builtOver={props.eibBuiltOver} />
-
       {/* a light band between the dark hero and footer; opted out of
           browser-forced dark modes, which would repaint it */}
       <section className="bg-[#f3ece1] text-stone-900" style={{ colorScheme: "only light" }}>
@@ -226,7 +222,6 @@ export async function getStaticProps() {
     props: {
       siteSettings,
       upcomingEvents,
-      eibBuiltOver: isEibOver(),
     },
   };
 }
