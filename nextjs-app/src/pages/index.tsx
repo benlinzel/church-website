@@ -5,7 +5,7 @@ import { type ReactNode, useSyncExternalStore } from "react";
 import HomeBanner from "@/components/eib/HomeBanner";
 import { isEibOver } from "@/components/eib/timing";
 import Footer from "@/components/footer";
-import Navbar from "@/components/navbar";
+import { SiteHeader } from "@/components/navbar";
 import SundayCta from "@/components/SundayCta";
 import { AppConfig } from "@/utils/AppConfig";
 import { myPortableTextComponentsNoMargin } from "@/utils/SanityConfig";
@@ -111,6 +111,7 @@ const Index = (props: any) => {
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-r from-stone-900 to-stone-800 text-white/90">
+      <SiteHeader logo={siteSettings.logo} overHero />
       <section className="relative isolate">
         <picture>
           <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
@@ -128,8 +129,8 @@ const Index = (props: any) => {
         {/* dark at the top for the nav and at the bottom for the heading,
             lighter in between so the spotlit pulpit shows */}
         <div className="flex min-h-[75svh] flex-col bg-gradient-to-b from-black/60 via-black/20 via-35% to-black/90 sm:min-h-[560px] md:min-h-[680px] xl:min-h-[800px]">
-          <Navbar logo={siteSettings.logo} />
-          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 text-center md:pb-20">
+          {/* the top padding keeps the heading clear of the header above */}
+          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 pt-16 text-center sm:pt-28 md:pb-20">
             <SundayCta
               serviceTime={siteSettings.serviceTime}
               addressLink={siteSettings.addressLink}

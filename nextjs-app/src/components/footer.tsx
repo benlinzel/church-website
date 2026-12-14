@@ -14,12 +14,12 @@ const FooterLabel = ({ children }: { children: string }) => (
   <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-amber-500">{children}</h2>
 );
 
-// A darker band than the page (the same colour as the inner pages' header and
-// the browser's overscroll, set in _document). The sections wrap rather than
-// stack, so on most phones contact and office hours sit side by side.
+// A walnut band, the colour of the header's glass and the browser's overscroll
+// (set in _document). The sections wrap rather than stack, so on most phones
+// contact and office hours sit side by side.
 const Footer = (props: any) => {
   return (
-    <footer className={`${SITE_FONTS} border-t border-white/10 bg-stone-950 text-sm text-white/80`}>
+    <footer className={`${SITE_FONTS} border-t border-white/10 bg-walnut text-sm text-white/80`}>
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="flex flex-wrap gap-x-12 gap-y-5 py-7 sm:justify-between">
           <div>

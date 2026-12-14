@@ -2,10 +2,10 @@ import Document, { Head, Html, Main, NextScript } from 'next/document';
 
 import { AppConfig } from '@/utils/AppConfig';
 
-// The colour of the header and footer bands (Tailwind's stone-950). Browsers
+// The colour of the header and footer (walnut in tailwind.config.js). Browsers
 // use it around the page: the iOS status bar and the space shown when the
 // page is pulled past its top or bottom.
-const FRAME_COLOUR = '#0c0a09';
+const FRAME_COLOUR = '#2e2119';
 
 // Sets the page language (Next's i18n config doesn't work with a static export).
 class MyDocument extends Document {
@@ -21,7 +21,7 @@ class MyDocument extends Document {
           <meta name='color-scheme' content='dark' />
           <meta name='darkreader-lock' />
         </Head>
-        <body className='bg-stone-950 text-zinc-100'>
+        <body className='bg-walnut text-zinc-100'>
           <Main />
           <NextScript />
         </body>
