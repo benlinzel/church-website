@@ -104,7 +104,7 @@ s3cmd get s3://$CEPH_BUCKET/$SITE_NAME/production-YYYY-MM-DD.tar.gz
 cd sanity-cms
 SANITY_STUDIO_PROJECT_ID=$SANITY_PROJECT_ID \
 SANITY_STUDIO_DATASET=production \
-SANITY_AUTH_TOKEN=... npx sanity@6.20.0 dataset import \
+SANITY_AUTH_TOKEN=... npx sanity@6.27.0 dataset import \
   ../production-YYYY-MM-DD.tar.gz production \
   --project $SANITY_PROJECT_ID --replace
 ```

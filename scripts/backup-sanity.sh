@@ -37,7 +37,7 @@ rm -f "${BACKUP_FILE}"
   SANITY_STUDIO_PROJECT_ID="${SANITY_PROJECT_ID}" \
   SANITY_STUDIO_DATASET="production" \
   SANITY_AUTH_TOKEN="${SANITY_TOKEN}" \
-    npx --yes sanity@6.20.0 dataset export production "${BACKUP_FILE}" \
+    npx --yes sanity@6.27.0 dataset export production "${BACKUP_FILE}" \
     --project "${SANITY_PROJECT_ID}"
 )
 
