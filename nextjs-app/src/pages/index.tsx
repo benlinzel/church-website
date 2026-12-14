@@ -5,7 +5,7 @@ import { type ReactNode, useSyncExternalStore } from "react";
 import HomeBanner from "@/components/eib/HomeBanner";
 import { isEibOver } from "@/components/eib/timing";
 import Footer from "@/components/footer";
-import Navbar from "@/components/navbar";
+import { SiteHeader } from "@/components/navbar";
 import SundayCta from "@/components/SundayCta";
 import { AppConfig } from "@/utils/AppConfig";
 import { myPortableTextComponentsNoMargin } from "@/utils/SanityConfig";
@@ -111,6 +111,7 @@ const Index = (props: any) => {
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-r from-stone-900 to-stone-800 text-white/90">
+      <SiteHeader logo={siteSettings.logo} overHero />
       <section className="relative isolate">
         <picture>
           <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
@@ -127,15 +128,17 @@ const Index = (props: any) => {
         </picture>
         {/* dark at the top for the nav and at the bottom for the heading,
             lighter in between so the spotlit pulpit shows */}
-        <div className="flex min-h-[75svh] flex-col bg-gradient-to-b from-black/60 via-black/20 to-black/85 sm:min-h-[560px] md:min-h-[680px] xl:min-h-[800px]">
-          <Navbar logo={siteSettings.logo} />
-          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 text-center md:pb-20">
+        <div className="flex min-h-[75svh] flex-col bg-gradient-to-b from-black/60 via-black/20 via-35% to-black/90 sm:min-h-[560px] md:min-h-[680px] xl:min-h-[800px]">
+          {/* the top padding keeps the heading clear of the header above */}
+          <div className="mx-auto flex w-full max-w-[1200px] grow flex-col items-center justify-end px-6 pb-14 pt-16 text-center sm:pt-28 md:pb-20">
             <SundayCta
               serviceTime={siteSettings.serviceTime}
               addressLink={siteSettings.addressLink}
               youtubeLink={siteSettings.youtubeLink}
             />
-            <h1 className="max-w-4xl text-balance font-display text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] sm:text-5xl md:text-6xl">
+            {/* a tight shadow to edge the letters and a wide soft one to
+                darken the wood grain behind them */}
+            <h1 className="max-w-4xl text-balance font-display text-4xl font-bold text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_24px_rgb(0_0_0/0.7)] sm:text-5xl md:text-6xl">
               {siteSettings.heading ?? `Welcome to ${AppConfig.title}`}
             </h1>
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:mt-10">

@@ -17,6 +17,11 @@ const libraryUrlForHost = () => {
 
 const subscribeNever = () => () => {};
 
+const subscribeToScroll = (onChange: () => void) => {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+};
+
 // external links (other sites) sit below a divider and get an ↗ marker
 type MenuLink = { label: string; href: string; external?: boolean };
 
@@ -36,7 +41,9 @@ const Dropdown = ({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const { pathname } = useRouter();
-  const inSection = links.some((link) => link.href === pathname);
+  // Home sits in the About menu but isn't part of it, so the homepage
+  // doesn't light up About
+  const inSection = links.some((link) => link.href !== "/" && link.href === pathname);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -146,6 +153,8 @@ const Navbar = ({ logo }: { logo?: { asset?: { _ref?: string } } }) => {
           label="About"
           align="left"
           links={[
+            // the logo also goes home, but not everyone knows that
+            { label: "Home", href: "/" },
             { label: "About Us", href: "/about-us" },
             { label: "What We Believe", href: "/what-we-believe" },
             { label: "Our Team", href: "/our-team" },
@@ -165,6 +174,37 @@ const Navbar = ({ logo }: { logo?: { asset?: { _ref?: string } } }) => {
         />
       </ul>
     </nav>
+  );
+};
+
+// The navbar as the homepage and inner pages show it: it stays at the top of
+// the page, on frosted walnut glass that blurs what scrolls under it. With
+// overHero (the homepage) it's pulled over the hero photo by the negative
+// margin and stays clear until the page scrolls.
+export const SiteHeader = ({
+  logo,
+  overHero = false,
+}: {
+  logo?: { asset?: { _ref?: string } };
+  overHero?: boolean;
+}) => {
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 0, () => false);
+  const glass = !overHero || scrolled;
+
+  return (
+    <header className={`sticky top-0 z-30 ${overHero ? "-mb-16 sm:-mb-28" : ""}`}>
+      {/* The glass is a layer behind the nav rather than the header's own
+          background: a blurred element would stop the dropdowns' blur from
+          seeing the page under them. The divider is a shadow, not a border,
+          so it doesn't change the header's height. */}
+      <div
+        aria-hidden
+        className={`absolute inset-0 -z-10 bg-walnut/70 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 motion-reduce:transition-none ${
+          glass ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <Navbar logo={logo} />
+    </header>
   );
 };
 

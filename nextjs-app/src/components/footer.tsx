@@ -11,14 +11,17 @@ const formatPhoneNumber = (phoneNumberString: string) => {
 };
 
 const FooterLabel = ({ children }: { children: string }) => (
-  <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-500">{children}</h2>
+  <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-amber-500">{children}</h2>
 );
 
+// A walnut band, the colour of the header's glass and the browser's overscroll
+// (set in _document). The sections wrap rather than stack, so on most phones
+// contact and office hours sit side by side.
 const Footer = (props: any) => {
   return (
-    <footer className={SITE_FONTS}>
+    <footer className={`${SITE_FONTS} border-t border-white/10 bg-walnut text-sm text-white/80`}>
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid gap-8 border-t border-white/15 py-10 sm:grid-cols-3 sm:gap-6">
+        <div className="flex flex-wrap gap-x-12 gap-y-5 py-7 sm:justify-between">
           <div>
             <FooterLabel>Contact</FooterLabel>
             <p>
@@ -45,16 +48,16 @@ const Footer = (props: any) => {
           </div>
           <div>
             <FooterLabel>Newsletter</FooterLabel>
-            <p className="opacity-80">News and events from the church, by email.</p>
+            <p className="opacity-80">News and events, by email.</p>
             <a
               href={props.siteSettings.newsletterSignupFormLink}
-              className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
+              className="mt-2 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-semibold text-white ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
             >
               Sign up <span aria-hidden>→</span>
             </a>
           </div>
         </div>
-        <p className="border-t border-white/10 py-6 text-xs opacity-60">
+        <p className="border-t border-white/10 py-4 text-xs opacity-60">
           © {new Date().getFullYear()} {AppConfig.title} · 218 Glover Road, Stoney Creek, ON
         </p>
       </div>

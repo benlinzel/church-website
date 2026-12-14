@@ -5,6 +5,11 @@ module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      colors: {
+        // the site's header and footer, a warm brown from the pulpit's wood
+        // (also FRAME_COLOUR in pages/_document.tsx)
+        walnut: '#2e2119',
+      },
       fontFamily: {
         // Site fonts (variables set in utils/fonts.ts)
         sans: ['var(--font-body)', ...defaultTheme.fontFamily.sans],

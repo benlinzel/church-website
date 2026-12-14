@@ -15,12 +15,28 @@ const AboutUs = (props: any) => {
           .map((statement: any) => {
             return (
               <section key={statement._id} className="py-8">
-                <h2 className="font-display text-2xl font-medium">
-                  <a href={statement.link} className="text-amber-500 hover:underline">
-                    {statement.order}. {statement.title}
-                  </a>
+                <h2 className="font-display text-2xl font-medium text-amber-500">
+                  {statement.order}. {statement.title}
+                  {/* no space before it, so the year never wraps onto a
+                      line of its own */}
+                  {statement.year && (
+                    <span className="ml-2 whitespace-nowrap font-sans text-sm font-normal tracking-wide text-white/50">
+                      {statement.year}
+                    </span>
+                  )}
                 </h2>
                 <PortableText value={statement.body} components={myPortableTextComponents} />
+                {/* styled like the footer's newsletter sign-up */}
+                {statement.link && (
+                  <a
+                    href={statement.link}
+                    className="mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:text-amber-500 hover:ring-amber-500"
+                  >
+                    Read the statement
+                    <span className="sr-only">: {statement.title}</span>
+                    <span aria-hidden>→</span>
+                  </a>
+                )}
               </section>
             );
           })}
